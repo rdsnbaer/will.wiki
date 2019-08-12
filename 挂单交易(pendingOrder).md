@@ -2,13 +2,13 @@
 
 ```json
 {
-	"from":"e79fead329b69540142fabd881099c04424cc49f",
+	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0x0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"e79fead329b69540142fabd881099c04424cc49f",
+		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
 		"m_type":2,
 		"m_token_type":1,
 		"m_buy_type":0,
@@ -48,31 +48,77 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 ```
 * 说明
 
+
 ```
 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，
 	且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
-
+```
 #### 挂单交易(pendingOrder)测试
-* 1. 以市价买cookie
+
+##### 1. d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
+* 查询余额指令
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","-1"]}'  10.0.5.40:8111
+```
+* 返回结果
 ```
 {
-	"from":"e79fead329b69540142fabd881099c04424cc49f",
+	"id": 9,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"BRC": "0x2e90edd000",(转为10进制为200000000000,因为为8为精度,所以有2000个BRC)
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0x0", (可以看见cookie为0)
+		"ballot": "0x0",
+		"cookieinsummury": "0x0",
+		"nonce": "0x0",
+		"poll": "0x0",
+		"vote": null
+	}
+}
+```
+* 说明: 当没有cookie的时候,可以用此种方式挂单买cookie,挂单撮合成功后会自动扣消耗的gas
+
+```
+{
+	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
 	"to":"0x00000000000000000000000000000000766f7465",
 	"value":"0",
 	"data":[
 	    {
 		"type":3,
-		"m_from":"e79fead329b69540142fabd881099c04424cc49f",
-		"m_type":2,       (2表示买)
-		"m_token_type":1, (1表示cookie)
-		"m_buy_type":0,   (0表示市价)
-		"m_num":"0x0",      ()
-		"m_price":"0x5f5e100"
+		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_type":2,           (2表示买)
+		"m_token_type":1,     (1表示cookie)
+		"m_buy_type":0,       (0表示市价)
+  		"m_num":"0x0",        (此时默认为0)
+		"m_price":"0x5f5e100" (此时m_price表示用于买cookie的BRC总数,转为10进制为100000000,因8位精度可得当前用1个BRC去买cookie)
 	     }
 	 ],
 	"chainId":"0x1",
 	"nonce":"0x2",
 	"gas":"0x9c40",
 	"gasPrice":"0x5"
+}
+```
+* 查询当前地址余额情况得
+```
+{
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+	"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"BRC": "0x2e8af7ef00",  (转为10进制为199900000000,因为为8为精度,所以为1999个BRC,因为上面用了1个BRC去买cookie)
+	"FBRC": "0x0",
+	"FBalance": "0x0",
+	"balance": "0x5f29450", (表示cookie的数量,转为10进制为99783760,因为为8为精度,所以扣除gas费用后,此时得到0.9978376个cookie,当然由于市价的不同,得到的cookie数量会不同,具体以实际为准,本次用于测试,以帮助大家了解)
+	"ballot": "0x0",
+	"cookieinsummury": "0x0",
+	"nonce": "0x1",
+	"poll": "0x0",
+	"vote": null
+     }
 }
 ```
