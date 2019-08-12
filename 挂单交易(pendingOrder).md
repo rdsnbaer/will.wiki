@@ -113,9 +113,11 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 	"BRC": "0x2e8af7ef00",  (转为10进制为199900000000,因为为8为精度,所以为1999个BRC,因为上面用了1个BRC去买cookie)
 	"FBRC": "0x0",
 	"FBalance": "0x0",
-	"balance": "0x5f29450", (表示cookie的数量,转为10进制为99783760,因为为8为精度,所以扣除gas费用后,此时得到0.9978376个cookie,当然由于市价的不同,得到的cookie数量会不同,具体以实际为准,本次用于测试,以帮助大家了解)
+	"balance": "0x5f29450", (表示cookie的数量,转为10进制为99783760,因为为8为精度,所以扣除gas费用后,
+                                 此时得到0.9978376个cookie,当然由于市价的不同,得到的cookie数量会不同,
+                                 具体以实际为准,本次用于测试,以帮助大家了解)
 	"ballot": "0x0",
-	"cookieinsummury": "0x0",
+ 	"cookieinsummury": "0x0",
 	"nonce": "0x1",
 	"poll": "0x0",
 	"vote": null
