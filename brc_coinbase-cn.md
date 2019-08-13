@@ -26,5 +26,5 @@ params : 参数列表，默认为空
 
 * 参数说明
 ```
-result : 当前coinbase地址
+result :  20 bytes - 当前coinbase地址
 ```
