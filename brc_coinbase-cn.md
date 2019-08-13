@@ -1,4 +1,4 @@
-### 返回客户端的coinbase地址
+### brc_coinbase 查询客户端的coinbase地址
 
 * 请求
 ```
