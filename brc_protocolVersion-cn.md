@@ -1,4 +1,4 @@
-### 返回当前Baer链协议的版本
+### brc_protocolVersion : 返回当前Baer链协议的版本
 
 * 请求
 ```
