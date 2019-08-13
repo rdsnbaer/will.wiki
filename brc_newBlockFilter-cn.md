@@ -20,7 +20,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_newBlockFilter","params":[]}' htt
     "result": "0x1"
 }
 ```
-> 备注 : 要检查状态是否变化， 请调用brc_getFilterChanges。
+> 备注 : 要检查状态是否变化， 请调用brc_getFilterChanges
 * 参数说明
 ```
 
