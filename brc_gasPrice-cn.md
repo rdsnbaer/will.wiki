@@ -1,4 +1,4 @@
-### brc_gasPrice 查询当前的gas价格
+### brc_gasPrice : 查询当前的gas价格
 
 * 请求
 ```
