@@ -14,7 +14,7 @@ curl -d '{"jsonrpc":"2.0","method":"brc_getBallot","params":["e79fead329b6954014
 method : 方法名
 params : 参数列表,数组结构
          > 数组下表0: 要查询的地址
-         > 数组下表0: 区块高度
+         > 数组下表1: 区块高度
 ```
 
 * 返回结果
