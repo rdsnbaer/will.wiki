@@ -142,7 +142,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 		"m_buy_type":1,       (1表示限价)
 		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,即表示买1个cookie)
 		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示买cookie的单价是1个BRC)
-                                    > (1)可知此时是限价去买cookie,买cookie的个数是1个,单价是1个BRC,那么数量乘以单价
+                                    > (1)可知此时是限价用BRC去买cookie,买cookie的个数是1个,单价是1个BRC,那么数量乘以单价
                                          即1 * 1 = 1,说明此时我想花费1个BRC去买1个cookie
                                     > (2)如果我想买100个cookie单价仍然是1个BRC,那么数量乘以单价,
                                          即100 * 1 = 100,说明此时我想花费100个BRC去买100个cookie
@@ -156,3 +156,73 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
     "gasPrice":"0x5"
 }
 ```
+* 查询余额(brc_getBalance)
+```
+{
+	"id": 9,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"FBRC": "0x0",
+		"FBalance": "0x0",
+		"balance": "0xbe52490",(转换为10进制为199566480,因8位精度,可知现在有1.99566480个cookie,
+                                        表明刚才限价买了1个cookie)
+		"ballot": "0x0",
+		"cookieinsummury": "0x0",
+		"nonce": "0x2",
+		"poll": "0x0",
+		"vote": null
+	}
+}
+```
+
+#### 3. d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价卖cookie
+```
+{
+	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+	"to":"0x00000000000000000000000000000000766f7465",
+	"value":"0x0",
+	"data":[
+	    {
+		"type":3,
+		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_type":1,           (1表示卖)
+		"m_token_type":1,     (1表示cookie)
+		"m_buy_type":1,       (1表示限价)
+		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie)
+		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示卖掉1个cookie的单价为1个BRC)
+	    }
+	],
+	"chainId":"0x1",
+	"nonce":"0x2",
+	"gas":"0x13880",
+	"gasPrice":"0x5"
+}
+```
+* 查询余额得
+```
+{
+	"id": 9,
+	"jsonrpc": "2.0",
+	"result": {
+		"Address": "0xd0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"BRC": "0x2e85020e00", (转换为10进制为199800000000,因8位精度,可知现在有1998个BRC)
+		"FBRC": "0x0",
+		"FBalance": "0x5f5e100",(转换为10进制得100000000,8位精度为1,FBalance表示此时冻结了1个cookie,因为刚才测试
+                                         挂单限价去卖了1个cookie,但并没有被交易,还在卖盘上,所以这个cookie被冻结直到交易成功
+                                         或者自己撤单)
+		"balance": "0x5ecb620",(转换为10进制得99399200,8位精度为0.993992个cookie,因为刚才有1个cookie拿去卖了,由上述可知)
+		"ballot": "0x0",
+ 		"cookieinsummury": "0x0",
+		"nonce": "0x3",
+		"poll": "0x0",
+		"vote": null
+	}
+}
+```
+
+* 备注: 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
+
+
+
