@@ -221,6 +221,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 	}
 }
 ```
+#### 4. 以市价卖cookie需要查看此时是否有市价的买单,如果没有,则挂单不成功
 
 * 备注: 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
 
