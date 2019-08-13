@@ -58,7 +58,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 ##### 1. d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
 * 查询余额指令
 ```
-curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","-1"]}'  10.0.5.40:8111
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b32875f5a1d68ecbfb3995263adc3439bea","latest"]}'  10.0.5.40:8111
 ```
 * 返回结果
 ```
@@ -94,7 +94,8 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 		"m_token_type":1,     (1表示cookie)
 		"m_buy_type":0,       (0表示市价)
   		"m_num":"0x0",        (此时默认为0)
-		"m_price":"0x5f5e100" (此时m_price表示用于买cookie的BRC总数,转为10进制为100000000,因8位精度可得当前用1个BRC去买cookie)
+		"m_price":"0x5f5e100" (此时m_price表示用于买cookie的BRC总数,转为10进制为100000000,
+                                        因8位精度,可得当前用1个BRC市价去买cookie)
 	     }
 	 ],
 	"chainId":"0x1",
@@ -122,5 +123,36 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["d0e89b3287
 	"poll": "0x0",
 	"vote": null
      }
+}
+```
+* 此时,我们有足够的BRC和cookie了,那么再测试限价买cookie
+
+#### 2. d0e89b32875f5a1d68ecbfb3995263adc3439bea以限价买cookie
+```
+{
+    "from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+    "to":"0x00000000000000000000000000000000766f7465",
+    "value":"0x0",
+    "data":[
+	{
+		"type":3,
+		"m_from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
+		"m_type":2,           (2表示买)
+		"m_token_type":1,     (1表示cookie)
+		"m_buy_type":1,       (1表示限价)
+		"m_num":"0x5f5e100",  (转换为10进制得100000000,8位精度为1,即表示买1个cookie)
+		"m_price":"0x5f5e100" (转换为10进制得100000000,8位精度为1,此时表示买cookie的单价是1个BRC)
+                                    > (1)可知此时是限价去买cookie,买cookie的个数是1个,单价是1个BRC,那么数量乘以单价
+                                         即1 * 1 = 1,说明此时我想花费1个BRC去买1个cookie
+                                    > (2)如果我想买100个cookie单价仍然是1个BRC,那么数量乘以单价,
+                                         即100 * 1 = 100,说明此时我想花费100个BRC去买100个cookie
+                                    > (3)如果卖盘有对应的单,则会撮合交易成功,我得到我想要的cookie,别人得到需要的BRC,
+                                         当然,具体以实际需求为主,本测试便于于帮助大家理解  
+ 	}
+	],
+    "chainId":"0x1",
+    "nonce":"0x2",
+    "gas":"0x13880",
+    "gasPrice":"0x5"
 }
 ```
