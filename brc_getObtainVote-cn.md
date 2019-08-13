@@ -14,7 +14,7 @@ curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getObtainVote","params":["0x6e8c3
 * 参数说明
 ```
 method : 方法名
-params : 参数列表,真实区块高度，默认"latest",可选字符串"earliest"、或"pending"
+params : 参数列表,默认"latest",可选字符串"earliest"、或"pending"
 ```
 
 * 返回结果
