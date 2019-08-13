@@ -1,4 +1,4 @@
-### brc_getBlockTransactionCountByNumber 查询指定块内的交易数量
+### brc_getBlockTransactionCountByNumber : 查询指定块内的交易数量
 
 * 请求
 ```
