@@ -20,3 +20,4 @@ params : 参数列表,数组结构
 
 * 返回结果,请参考[brc_getBlockByHash](https://github.com/BaerChain/cpp-lsac/wiki/brc_getBlockByHash-cn)
 
+* 注意：叔伯块中不包含交易
