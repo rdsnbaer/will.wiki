@@ -1,6 +1,8 @@
+ [XXXX](#1)
 ### 投票交易(vote)
+
 * 请求Json文件(vote_data.json)
-```json
+```
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
 		"to":"0x00000000000000000000000000000000766f7465",
@@ -45,8 +47,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
   
-
-### vote投票交易具体
+ <span id="1">vote投票交易具体</span>
 
 ##### 查询候选人集合,只有在候选人集合中的地址才能被投票
 
