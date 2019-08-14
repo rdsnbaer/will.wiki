@@ -47,7 +47,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 * 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
 
   
- <span id="1">vote投票交易具体</span>
+<span id="1">vote具体</span>
 
 ##### 查询候选人集合,只有在候选人集合中的地址才能被投票
 
