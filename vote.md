@@ -6,23 +6,23 @@
 <h6 id='mulu'> </h6>
 
 ### [Directory]()
-#### [1. Request Json file description](#mulu1)
+#### [1. Request Json file describution](#mulu1)
 #### [2. Voting transaction statement](#mulu2)
-#### [3. Voting transaction process descrlption](#mulu3)
+#### [3. Voting transaction process describution](#mulu3)
    * [3.1 buy tickets](#mulu4) 
    * [3.2 sell tickets](#mulu5)
    * [3.3 vote tickets](#mulu6)
    * [3.4 cancel vote tickets](#mulu7)
 #### [4. Vote process query dshu](#mulu8)
-   * [4.1 查询候选人集合](#mulu8)
-   * [4.2 查询投票具体情况](#mulu9)
-   * [4.3 查询候选人得票数](#mulu10)
-   * [4.4 查询地址拥有的可投票数](#mulu11)
+   * [4.1 Query canditate set](#mulu8)
+   * [4.2 Query the specific situlation of voting](#mulu9)
+   * [4.3 Query the number of votes obtained by candidates](#mulu10)
+   * [4.4 Query voting count](#mulu11)
 
    
 <h6 id='mulu1'> </h6>
 
-#### 1. 请求Json文件说明(vote_data.json)
+#### 1. Request Json file describution(vote_data.json)
 ```json
 	{
 		"from":"e523e7c59a0725afd08bc9751c89eed6f8e16dec",
@@ -43,14 +43,14 @@
 		"gasPrice":"0x5"
 	}
 ```
-* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-* params参数说明
+* [Viewable code for json assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+* params describution
 ```
-from     : 类型为string,vote交易发起地址
-to       : 类型为string,固定地址，不能更改
-value    : 类型为string,默认为"0"
-data     : 投票交易数据，数组结构
-           > type           : 类型为int,交易识别号,类型固定为1,表示vote交易
+from     : Type string, vote transaction initiation address
+to       : Type string, fixed address, cannot be changed
+value    : Type stirng, default to "0x0"
+data     : voting transaction data, array structure
+           > type           : Type int, transaction 
            > m_from         : 类型为string,vote交易发起地址,与from地址相同
            > m_to           : 类型为string,接受vote交易的地址
            > m_vote_type    : 类型为int,说明:
