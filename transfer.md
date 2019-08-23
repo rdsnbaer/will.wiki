@@ -10,6 +10,9 @@
 #### [2. Transfer method 2](#mulu2)
 #### [3. Transfer method 3](#mulu3)
    * [parameters descriptions](#mulu4)
+#### [4. Transfer procsee](#mulu5)
+   * [4.1 Pre-transfer query](#mulu5)
+   * [4.2 Test transfer 1 minimum unit BRC](#mulu6)
 
 <h6 id='mulu1'> </h6>
 
@@ -121,5 +124,126 @@ gasPrice : Type is string, hexadecimal, gas integer provided for each gas paymen
 
 * Note : For the transfer operation, the accuracy is 8 bits. that is, if one BRC is needed, it will be 100000000 and 16-digit: 0x5f5e100. that is, the value of m_transaction_numbers needs to be filled in: 0x5f5e100
 
+
+
+<h6 id='mulu5'> </h6>
+
+#### 4. Transfer process  [Return directory](#mulu)
+* 4.1 Pre-transfer query
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["e523e7c59a0725afd08bc9751c89eed6f8e16dec","-1"]}' 10.0.0.41:36100
+```
+```
+curl -d '{"jsonrpc":"2.0","id":9,"method":"brc_getBalance","params":["042610e447c94ff0824b7aa89fab123930edc805","-1"]}' 10.0.0.41:36100
+```
+* results
+```
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1f711def073e900000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+	"cookieinsummury": "0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
+```
+```
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x042610e447c94ff0824b7aa89fab123930edc805",
+        "BRC":"0x1f711def073e900000",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+	"cookieinsummury": "0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
+```
+> address：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec's BRC number is "BRC":"0x1f711def073e900000"
+
+> address：0x042610e447c94ff0824b7aa89fab123930edc805's BRC number is "BRC":"0x1f711def073e900000"
+
+
+<h6 id='mulu6'> </h6>
+
+* 4.2 Test transfer 1 minimum unit BRC  [Return BRC](#mulu)
+
+   * command(Three methods have the same command)
+   ```
+   ../cmdWallet -j ./1_transfer_data.json -s 10.0.0.41:36100
+   ```
+   * cmdWallet execution file acquisition
+   ```
+   cd cpp-lsac/build : enter directory
+   cmake ..          : command
+   make              : command   
+   cd cpp-lsac/build/wallet/cmdWallet : In this directory, you can find the cmdWallet execution file that you just compiles
+   ```
+
+* return  hash
+```
+{"id":1,"jsonrpc":"2.0","result":"0x3d55b1004e779b7533aaa6c06835538ff1ad9b0701f5531a322f9903acea1b08"}
+```
+
+* Query transfer results though hash
+```
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0xe523e7c59a0725afd08bc9751c89eed6f8e16dec",
+        "BRC":"0x1f711def073e8fffff",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88d6ffb5c0",
+        "ballot":"0x0",
+	"cookieinsummury": "0x0",
+        "nonce":"0x1",
+        "poll":"0x0",
+        "vote":null
+    }
+}
+```
+```
+{
+    "id":9,
+    "jsonrpc":"2.0",
+    "result":
+    {
+        "Address":"0x042610e447c94ff0824b7aa89fab123930edc805",
+        "BRC":"0x1f711def073e900001",
+        "FBRC":"0x0",
+        "FBalance":"0x0",
+        "balance":"0xa4d88ddd94000",
+        "ballot":"0x0",
+	"cookieinsummury": "0x0",
+        "nonce":"0x0",
+        "poll":"0x0",
+        "vote":null
+    }
+}
+```
+
+* From the results we can see that:
+   * address：0xe523e7c59a0725afd08bc9751c89eed6f8e16dec's BRC number is "BRC":"0x1f711def073e8fffff", reduce 1 minimum unit BRC
+   * address：0x042610e447c94ff0824b7aa89fab123930edc805's BRC number is "BRC":"0x1f711def073e900001", increase 1 minimum unit BRC
+   * indicate successful transfer
 
 
