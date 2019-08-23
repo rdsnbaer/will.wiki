@@ -50,17 +50,17 @@ from     : Type string, vote transaction initiation address
 to       : Type string, fixed address, cannot be changed
 value    : Type stirng, default to "0x0"
 data     : voting transaction data, array structure
-           > type           : Type int, transaction 
-           > m_from         : 类型为string,vote交易发起地址,与from地址相同
-           > m_to           : 类型为string,接受vote交易的地址
-           > m_vote_type    : 类型为int,说明:
-           		      (1)可选值有(1：买票 2:卖票 5：投票 6：取消投票)
-                              (2)本案例类型为5，表示为指定地址投票
-                              (3)注意:投票操作前需要进行(1:买票操作),以保证自己有票能投
-                              (4)注意:在买票和卖票时m_from和m_to的地址需要相同
-           > m_vote_numbers : 类型为string,票数
-           		      注意:票数以16进制传值,即如果买10票,需要传"0xa" 
-chainId  : 类型为string,16进制,链ID,必须和链创世chainId相同
+           > type           : Type int, transaction indentification number, type fixed to 1, representing vote transactions
+           > m_from         : Type string, vote transaction initiation address,  same as "from" address
+           > m_to           : Type string, address to accept vote transaction
+           > m_vote_type    : Type 为int,Note:
+           		      (1)Optinol values(1:buy tickets  2:sell tickets  5：voting tickets  6：cancel voting tickets)
+                              (2) The case type is 5, expressed as a designated address vote
+                              (3) Note: Before voting operation, it is necessary(1:buy tickets) to ensure that you have tickets to vote
+                              (4) Note: The address fo m_from and to should be the same when buying and seling tickets
+           > m_vote_numbers : Type string, number of tickets
+           		      Note: The number of tickets is transferred in hexadecimal system, that is , if you buy 10 tickets, you need to pass "0xa"
+chainId  : 
 nonce    : 类型为string,16进制,nonce值,每次执行后+1
 gas      : 类型为string,16进制,为交易执行提供的 gas 整数
 gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整数  
