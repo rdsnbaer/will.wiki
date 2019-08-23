@@ -1,22 +1,23 @@
-## 挂单交易(pendingOrder)
-##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
-##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
+## PendingOrder Transaction(pendingOrder)
+##### [Return to the home page directory](https://github.com/BaerChain/cpp-lsac/wiki)
+##### [Return to the parent directory](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%84%E7%B1%BB%E4%BA%A4%E6%98%93%E4%BA%A4%E6%98%93%E6%8C%87%E5%8D%97)
 
 <h6 id='mulu'> </h6>
 
-### 目录
-   * [1. 请求Json文件说明](#mulu1)
-   * [2. 挂单交易(pendingOrder)过程说明](#mulu2)
-      * [2.1 确认余额](#mulu3)
-      * [2.2 市价买cookie](#mulu4)
-      * [2.3 限价买cookie](#mulu5)
-      * [2.4 限价卖cookie](#mulu6)
-      * [2.5 市价卖cookie](#mulu7)
+### [Directory]()
+#### [1. Request json file description](#mulu1)
+#### [2. Description of pendingOrder process](#mulu2)
+   * [2.1 Confirmed balance](#mulu3)
+   * [2.2 Market price buy cookie](#mulu4)
+   * [2.3 Fixed price buy cookie](#mulu5)
+   * [2.4 Fixed price sell cookie](#mulu6)
+   * [2.5 Market price sell cookie](#mulu7)
 
 
 <h6 id='mulu1'> </h6>
 
-### 1. 请求Json文件说明   [返回目录](#mulu)
+### 1. Request json file description   [Return directory](#mulu)
+* pendingOrder.json file description
 ```json
 {
 	"from":"d0e89b32875f5a1d68ecbfb3995263adc3439bea",
@@ -39,26 +40,27 @@
 	"gasPrice":"0x5"
 }
 ```
-* [可查看代码进行json组装](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
-* params参数说明
-   * 备注：当to填其他地址，且data不为空时，默认to为调用的合约地址，且将from中转出value(value如果也有值)的值到to中，一般禁止此种操作
+* [Viewable code for JSON assembly](https://github.com/BaerChain/cpp-lsac/blob/master/wallet/cmdWallet/main.cpp)
+*  parameter description
+   * Note: Note: When to fills in other addresses and data is not empty, the default to is the contract address to be invoked, and the value of value (value if it has value) transferred from the to to is generally prohibited. 
 ```
-from     ：类型为string,挂单交易(pendingOrder)发起地址
-to       ：类型为string,固定地址，不能更改
-value    : 类型为string,默认为"0x0"
-data     : 类型为string,挂单详细数据 
-           > type         : 类型为int,固定为3，表示挂单交易(pendingOrder)
-           > m_from       : 类型为string,挂单交易(pendingOrder)发起地址,与from相同
-           > m_type       : 类型为int (1 : 卖，2 : 买)                           
-           > m_token_type : 类型为int,币种(1 : cookie)
-           > m_buy_type   : 类型为int,价格类型(0 : 市价, 1 : 限价) 
-                            注 : (1)当m_buy_type为1时，m_num和m_price不能为0
-                                 (2)m_type为2,m_buy_type为0，m_num为0，m_pirce不能为0
-				 (3)m_type为1,m_buy_type为0，m_num不能为0，m_pirce为0
-                                 (4)以市价挂单时(即m_buy_type为0时)，交易池中需要有能将其戳和成功的对应的单，否则，校检不能通过，导致不能挂单
+from     : Type string, pending order initiation address
+to       : Type string, fixed address, cannot be changed
+value    : Type string, default to "0x0
+data     : Type string, hanging list details
+           > type         : Type int, fixed to 3, represents pending orde
+           > m_from       : Type string, pending order initiation address, same as from
+           > m_type       : Type int (1 : sell，2 : buy)                           
+           > m_token_type : Type int, currency(1 : cookie)
+           > m_buy_type   : Type int, peice(0 : allPrice, 1 : onlyPrice) 
+                            注 : (1)When m_buy_type is 1，m_num和m_price cannot be 0
+                                 (2)When m_type is 2 and m_buy_type is 0，then m_num is 0 and m_pirce cannot be 0
+				 (3)When m_type is 1 and m_buy_type is 0，then m_num cannot be 0 and m_pirce is 0
+                                 (4)When m_buy_typeis 0, int the trading pool, it is necessary to have the corresponding sheet which can make is succeed, Otherwise, the checking can not pass and the order can not be succeed
            > m_num        : 类型为string,16进制,买、卖的数量(cookie) (数量为8位精度，即1颗Cookie为100000000;可传入最小值为10000,表示0.0001颗Cookie;此时规定m_num的值转换为10进制时必须以4个0结尾)
            > m_price      : 类型为string,16进制,当m_buy_type为1时，为买、卖每个cookie的单价（单价为8位精度，即单价1为100000000;可传入最小值为10000,表示单价的0.0001;此时规定m_price的值转换为10进制时必须以4个0结尾）
-                            当m_buy_type为0时，为买、卖cookie的总价（总价为8位精度，发起交易时为100000000,即传入的最小值为100000000;此时规定此时规定m_price的值转换为10进制时必须以8个0结尾）
+                            当m_buy_type为0时，为买、卖cookie的总价（总价为8位精度，发起交易时为100000000为1个cookie, 可传入的最小值为10000,表示0.0001个cookie;
+							此时规定此时规定m_price的值转换为10进制时必须以4个0结尾,注意当挂单地址没有cookie时,挂的单买的cookie成交后不足以支付gas费用,则挂单不成功）
 
 chainId  : 类型为string,16进制,链ID, 必须和链创世chainId相同
 nonce    : 类型为string,16进制,nonce值,每次执行后+1
@@ -106,6 +108,18 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 <h6 id='mulu4'> </h6> 
 
 #### 2.2 市价买cookie  [返回目录](#mulu)
+   * 执行指令示例(4种方式指令相同)
+   ```
+   ../cmdWallet -j ./pendingOrder.json -s 10.0.0.41:36100
+   ```
+   * cmdWallet 执行文件获取
+   ```
+   cd cpp-lsac/build : 进入目录
+   cmake ..          : 执行指令
+   make              : 执行指令   
+   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   ```
+
    * 地址d0e89b32875f5a1d68ecbfb3995263adc3439bea以市价买cookie
 ```
 {
@@ -294,6 +308,7 @@ gasPrice : 类型为string,16进制,用于每一个支付 gas 的 gasPrice 整�
 ```
 
 #### 更多撮合挂单交易(pendingOrder)查询接口请查看[BaerChain撮合系统RPC接口](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain%E6%92%AE%E5%90%88%E7%B3%BB%E7%BB%9FRPC%E6%8E%A5%E5%8F%A3)
+
 
 
 
