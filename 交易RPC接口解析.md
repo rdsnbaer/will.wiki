@@ -968,7 +968,7 @@ transactions     : 区块包含交易
         > gas       : 此交易预期给定的燃料值
         > gasPrice  : 此交易实际燃料单价
         > hash      : 此交易的hash值
-	> input		: 交易或合约的序列化数据
+	> input     : 交易或合约的data序列化数据,请查看备注
         > nonce     : 交易发起人的交易数量,每次发起一笔交易nonce+1
         > v         : 交易签名
         > r         : 交易签名
@@ -978,7 +978,7 @@ transactions     : 区块包含交易
 transactionsRoot : 区块交易总哈希
 uncles           : 区块叔块
 ```
-
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 <h6 id='rpc20'> </h6>
 
@@ -1122,8 +1122,8 @@ params : 参数,即需要解析的交易数据
 ```
 data 		: 序列化数据
 from 		: 交易发起地址
-gas  		: gas数量
-gasPrice 	: 单价
+gas  		: 此交易预期给定的燃料值
+gasPrice 	: 此交易实际燃料单价
 hash 		: 交易hash
 nonce 		: 交易发起人的交易数量,每次发起一笔交易nonce+1
 r 		: 交易签名
@@ -1236,7 +1236,7 @@ transactions     : 区块包含交易
         > gas       : 此交易预期给定的燃料值
         > gasPrice  : 此交易实际燃料单价
         > hash      : 此交易的hash值
-	> input		: 交易或合约的序列化数据
+	> input	    : 交易或合约的data序列化数据,请查看备注
         > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
         > nonce     : 交易发起人的交易数量,每次发起一笔交易nonce+1
         > v         : 交易签名
@@ -1247,6 +1247,8 @@ transactions     : 区块包含交易
 transactionsRoot : 区块交易总哈希
 uncles           : 区块叔块
 ```
+
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc23'> </h6>
@@ -1352,7 +1354,7 @@ transactions     : 区块包含交易
         > gas		: 此交易预期给定的燃料值
         > gasPrice	: 此交易实际燃料单价
         > hash		: 此交易的hash值
-	> input		: 交易或合约的序列化数据
+	> input		: 交易或合约的data序列化数据,请查看备注
         > nonce		: 交易发起人的交易数量,每次发起一笔交易nonce+1
         > v 		: 交易签名
         > r 		: 交易签名
@@ -1363,6 +1365,8 @@ transactionsRoot : 区块交易总哈希
         > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
 uncles           : 区块叔块
 ```
+
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 
@@ -1420,21 +1424,21 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易或合约的序列化数据
+input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
 txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
 value		 : 数值 
 ```
-
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc25'> </h6>
@@ -1490,21 +1494,21 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易或合约的序列化数据
+input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
 txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
 value		 : 数值 
 ```
-
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 <h6 id='rpc26'> </h6>
 
@@ -1560,14 +1564,14 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : gas基础数量
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易的序列化数据
+input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
@@ -1575,6 +1579,7 @@ txdata           : 解析该笔交易的input数据,合约不解析,本例为由
 value		 : 数值  
 ```
 
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc27'> </h6>
@@ -1667,13 +1672,13 @@ timestamp        : 区块时间戳
 totalDifficulty  : 区块总难度
 transactions     : 区块包含交易
         > baseGas	: 此交易实际消耗的燃料值
-        > blockHash : 此交易所在区块的区块哈希
-        > blockNum  : 此交易所在区块的区块高度
+        > blockHash     : 此交易所在区块的区块哈希
+        > blockNum      : 此交易所在区块的区块高度
         > from		: 交易发起人
         > gas		: 此交易预期给定的燃料值
         > gasPrice	: 此交易实际燃料单价
         > hash		: 此交易的hash值
-	> input		: 交易或合约的序列化数据
+	> input		: 交易或合约的data序列化数据,请查看备注
         > nonce		: 交易发起人的交易数量,每次发起一笔交易nonce+1
         > v 		: 交易签名
         > r 		: 交易签名
@@ -1683,7 +1688,7 @@ transactions     : 区块包含交易
 transactionsRoot : 区块交易总哈希
 uncles           : 区块叔块
 ```
-
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc28'> </h6>
@@ -1768,20 +1773,21 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易或合约的序列化数据
+input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
 value		 : 数值 
 ```
 
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc30'> </h6>
@@ -1830,19 +1836,20 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : 基础gas
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易或合约的序列化数据
+input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
 value		 : 数值 
 ```
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc31'> </h6>
@@ -1892,19 +1899,20 @@ params : 数组结构，参数列表
 
 * 参数说明
 ```
-baseGas		 : gas基础数量
+baseGas		 : 此交易实际消耗的燃料值
 blockHash        : 区块哈希
 blockNumber      : 区块高度
 from             : 交易发起人
-gas		 : gas数量
-gasPrice	 : 单价
+gas		 : 此交易预期给定的燃料值
+gasPrice	 : 此交易实际燃料单价
 hash             : 交易哈希
-input		 : 交易的序列化数据
+input		 : 交易或合约的序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
 value		 : 数值  
 ```
+* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93(brcTranscation)#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
 
 <h6 id='rpc32'> </h6>
