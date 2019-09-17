@@ -1237,7 +1237,7 @@ transactions     : 区块包含交易
         > gasPrice  : 此交易实际燃料单价
         > hash      : 此交易的hash值
 	> input	    : 交易或合约的data序列化数据,请查看备注
-        > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,具体请查看备注2
+        > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,详细请查看备注2
         > nonce     : 交易发起人的交易数量,每次发起一笔交易nonce+1
         > v         : 交易签名
         > r         : 交易签名
@@ -1250,45 +1250,45 @@ uncles           : 区块叔块
 
 * 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
-* 备注2: txdata解析的数据类型有
+* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
    * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
    ```
     "txdata": [{
-        "from": "0xe79fead329b69540142fabd881099c04424cc49f",	// 发起转账的地址
-        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",	// 接受转账的地址
-        "transcation_numbers": "0x3b9aca00",			// 转账的数量
-        "transcation_type": "0x1",				// 默认值,固定为0x1
-        "type": "0x2"						// 交易识别号,固定为0x2，表示brcTranscation转账交易
+        "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => 发起转账的地址
+        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",     => 接受转账的地址
+        "transcation_numbers": "0x3b9aca00",                    => 转账的数量
+        "transcation_type": "0x1",                              => 默认值,固定为0x1
+        "type": "0x2"                                           => 交易识别号,固定为0x2，表示brcTranscation转账交易
     }]
    ```
    * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
    ```
     "txdata": [{
-        "buy_type": "0x0",					// 价格类型, 0表示市价,1表示限价
-        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",	// 挂单交易(pendingOrder)发起地址
-        "num": "0x0",						// 买、卖的数量
-        "pendingorder_type": "0x2",				// 买卖类型,1表示卖,2表示买
-        "price": "0xa2fb405800",				// 价格
-        "token_type": "0x1",					// 币种,1表示cookie
-        "type": "0x3"						// 交易识别号,固定为3，表示挂单交易(pendingOrder)
+        "buy_type": "0x0",                                     => 价格类型, 0表示市价,1表示限价
+        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",  => 挂单交易(pendingOrder)发起地址
+        "num": "0x0",                                          => 买、卖的数量
+        "pendingorder_type": "0x2",                            => 买卖类型,1表示卖,2表示买
+        "price": "0xa2fb405800",                               => 价格
+        "token_type": "0x1",                                   => 币种,1表示cookie
+        "type": "0x3"                                          => 交易识别号,固定为3，表示挂单交易(pendingOrder)
     }]
    ```
    * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
    ```
     "txdata": [{
-        "cancelType": "0x3",				                                // 默认值,固定为3
-        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	// 被撤销单的hash值
-        "type":"0x4"   									// 交易识别号, 固定为4，表示撤单交易
+        "cancelType": "0x3",				                                => 默认值,固定为3
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	=> 被撤销单的hash值
+        "type":"0x4"   									=> 交易识别号, 固定为4，表示撤单交易
    }]
    ```
    * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
    ```
-   "txdata": [{	                                                        // 交易识别号,类型固定为1,表示vote交易
-        "type":"0x1",
-        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",		// vote交易发起地址
-        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",		// 接受vote交易的地址
-        "vote_type":"0x5",						// 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
-        "vote_numbers":"0xa"						// 票数
+   "txdata": [{	                                                        
+        "type":"0x1",                                              => 交易识别号,类型固定为1,表示vote交易
+        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",         => vote交易发起地址
+        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",         => 接受vote交易的地址
+        "vote_type":"0x5",                                         => 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
+        "vote_numbers":"0xa"                                       => 票数
     }]
    ```
 
@@ -1403,13 +1403,53 @@ transactions     : 区块包含交易
         > to 		: 固定地址
         > value 	: 交易数量,自定义交易时数量为0
 transactionsRoot : 区块交易总哈希
-        > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
+        > txdata    : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,详细请查看备注2
 uncles           : 区块叔块
 ```
 
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
-
+* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
+   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+   ```
+    "txdata": [{
+        "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => 发起转账的地址
+        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",     => 接受转账的地址
+        "transcation_numbers": "0x3b9aca00",                    => 转账的数量
+        "transcation_type": "0x1",                              => 默认值,固定为0x1
+        "type": "0x2"                                           => 交易识别号,固定为0x2，表示brcTranscation转账交易
+    }]
+   ```
+   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   ```
+    "txdata": [{
+        "buy_type": "0x0",                                     => 价格类型, 0表示市价,1表示限价
+        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",  => 挂单交易(pendingOrder)发起地址
+        "num": "0x0",                                          => 买、卖的数量
+        "pendingorder_type": "0x2",                            => 买卖类型,1表示卖,2表示买
+        "price": "0xa2fb405800",                               => 价格
+        "token_type": "0x1",                                   => 币种,1表示cookie
+        "type": "0x3"                                          => 交易识别号,固定为3，表示挂单交易(pendingOrder)
+    }]
+   ```
+   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   ```
+    "txdata": [{
+        "cancelType": "0x3",				                                => 默认值,固定为3
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	=> 被撤销单的hash值
+        "type":"0x4"   									=> 交易识别号, 固定为4，表示撤单交易
+   }]
+   ```
+   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   ```
+   "txdata": [{	                                                        
+        "type":"0x1",                                              => 交易识别号,类型固定为1,表示vote交易
+        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",         => vote交易发起地址
+        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",         => 接受vote交易的地址
+        "vote_type":"0x5",                                         => 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
+        "vote_numbers":"0xa"                                       => 票数
+    }]
+   ```
 
 <h6 id='rpc24'> </h6>
 
@@ -1476,11 +1516,52 @@ input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
-txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
+txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,详细请查看备注2
 value		 : 数值 
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
+* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
+   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+   ```
+    "txdata": [{
+        "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => 发起转账的地址
+        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",     => 接受转账的地址
+        "transcation_numbers": "0x3b9aca00",                    => 转账的数量
+        "transcation_type": "0x1",                              => 默认值,固定为0x1
+        "type": "0x2"                                           => 交易识别号,固定为0x2，表示brcTranscation转账交易
+    }]
+   ```
+   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   ```
+    "txdata": [{
+        "buy_type": "0x0",                                     => 价格类型, 0表示市价,1表示限价
+        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",  => 挂单交易(pendingOrder)发起地址
+        "num": "0x0",                                          => 买、卖的数量
+        "pendingorder_type": "0x2",                            => 买卖类型,1表示卖,2表示买
+        "price": "0xa2fb405800",                               => 价格
+        "token_type": "0x1",                                   => 币种,1表示cookie
+        "type": "0x3"                                          => 交易识别号,固定为3，表示挂单交易(pendingOrder)
+    }]
+   ```
+   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   ```
+    "txdata": [{
+        "cancelType": "0x3",				                                => 默认值,固定为3
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	=> 被撤销单的hash值
+        "type":"0x4"   									=> 交易识别号, 固定为4，表示撤单交易
+   }]
+   ```
+   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   ```
+   "txdata": [{	                                                        
+        "type":"0x1",                                              => 交易识别号,类型固定为1,表示vote交易
+        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",         => vote交易发起地址
+        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",         => 接受vote交易的地址
+        "vote_type":"0x5",                                         => 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
+        "vote_numbers":"0xa"                                       => 票数
+    }]
+   ```
 
 <h6 id='rpc25'> </h6>
 
@@ -1546,11 +1627,52 @@ input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
-txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
+txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,详细请查看备注2
 value		 : 数值 
 ```
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
 
+* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
+   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+   ```
+    "txdata": [{
+        "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => 发起转账的地址
+        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",     => 接受转账的地址
+        "transcation_numbers": "0x3b9aca00",                    => 转账的数量
+        "transcation_type": "0x1",                              => 默认值,固定为0x1
+        "type": "0x2"                                           => 交易识别号,固定为0x2，表示brcTranscation转账交易
+    }]
+   ```
+   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   ```
+    "txdata": [{
+        "buy_type": "0x0",                                     => 价格类型, 0表示市价,1表示限价
+        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",  => 挂单交易(pendingOrder)发起地址
+        "num": "0x0",                                          => 买、卖的数量
+        "pendingorder_type": "0x2",                            => 买卖类型,1表示卖,2表示买
+        "price": "0xa2fb405800",                               => 价格
+        "token_type": "0x1",                                   => 币种,1表示cookie
+        "type": "0x3"                                          => 交易识别号,固定为3，表示挂单交易(pendingOrder)
+    }]
+   ```
+   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   ```
+    "txdata": [{
+        "cancelType": "0x3",				                                => 默认值,固定为3
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	=> 被撤销单的hash值
+        "type":"0x4"   									=> 交易识别号, 固定为4，表示撤单交易
+   }]
+   ```
+   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   ```
+   "txdata": [{	                                                        
+        "type":"0x1",                                              => 交易识别号,类型固定为1,表示vote交易
+        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",         => vote交易发起地址
+        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",         => 接受vote交易的地址
+        "vote_type":"0x5",                                         => 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
+        "vote_numbers":"0xa"                                       => 票数
+    }]
+   ```
 <h6 id='rpc26'> </h6>
 
 ### brc_getTransactionDetialByHash : 通过交易哈希查询交易信息		[返回目录](#mulu)
@@ -1616,11 +1738,53 @@ input		 : 交易或合约的data序列化数据,请查看备注
 nonce            : 交易记录数
 to               : 固定地址
 transactionIndex : 区块中的交易序号
-txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准
+txdata           : 解析该笔交易的input数据,合约不解析,本例为由解析可知为转账交易,具体解析数据以实际返回为准,详细请查看备注2
 value		 : 数值  
 ```
 
-* 备注: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+* 备注1: 以转账方式二进行的转账input为空,即: "input":"" , 由[转账方式二](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation#mulu2) 可知,data的数据为空,所以此时input的数据也为空
+
+* 备注2: txdata解析的数据类型有    [返回目录](#mulu)
+   * 1. 转账 请参考[转账交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E8%BD%AC%E8%B4%A6%E4%BA%A4%E6%98%93-brcTranscation)
+   ```
+    "txdata": [{
+        "from": "0xe79fead329b69540142fabd881099c04424cc49f",   => 发起转账的地址
+        "to": "0xb119c4dacf4b09fa44ab4ed8df9271acb50e69c9",     => 接受转账的地址
+        "transcation_numbers": "0x3b9aca00",                    => 转账的数量
+        "transcation_type": "0x1",                              => 默认值,固定为0x1
+        "type": "0x2"                                           => 交易识别号,固定为0x2，表示brcTranscation转账交易
+    }]
+   ```
+   * 2. 挂单 请参考[挂单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8C%82%E5%8D%95%E4%BA%A4%E6%98%93-pendingOrder)
+   ```
+    "txdata": [{
+        "buy_type": "0x0",                                     => 价格类型, 0表示市价,1表示限价
+        "from": "0xdb6124227e944f54f578b9544efbe5c98c928b02",  => 挂单交易(pendingOrder)发起地址
+        "num": "0x0",                                          => 买、卖的数量
+        "pendingorder_type": "0x2",                            => 买卖类型,1表示卖,2表示买
+        "price": "0xa2fb405800",                               => 价格
+        "token_type": "0x1",                                   => 币种,1表示cookie
+        "type": "0x3"                                          => 交易识别号,固定为3，表示挂单交易(pendingOrder)
+    }]
+   ```
+   * 3. 撤单 请参考[撤单交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%92%A4%E5%8D%95%E4%BA%A4%E6%98%93-cancelPendingOrder#mulu)
+   ```
+    "txdata": [{
+        "cancelType": "0x3",				                                => 默认值,固定为3
+        "hash": "0x25beb155269a8bcf26e8ef13652f0d5aba21d8bb0ae5584656c54173406a4f17",	=> 被撤销单的hash值
+        "type":"0x4"   									=> 交易识别号, 固定为4，表示撤单交易
+   }]
+   ```
+   * 4. vote投票  请参考[vote投票交易](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E6%8A%95%E7%A5%A8%E4%BA%A4%E6%98%93-vote)
+   ```
+   "txdata": [{	                                                        
+        "type":"0x1",                                              => 交易识别号,类型固定为1,表示vote交易
+        "from":"c6f73c3b14456434c7db388bcb4fd47377c0d738",         => vote交易发起地址
+        "to":"0x4eb60bfab454b5aaece4e8759e62ed36266fde39",         => 接受vote交易的地址
+        "vote_type":"0x5",                                         => 1：买票 2:卖票 5：投票 6：取消投票,本例为5表示投票
+        "vote_numbers":"0xa"                                       => 票数
+    }]
+   ```
 
 
 <h6 id='rpc27'> </h6>
