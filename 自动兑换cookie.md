@@ -117,7 +117,7 @@ keys     ：交易发起地址私钥
     ]
 }
 ```
-   * 地址0x695193772208fb21b8cae0096ddea871d74e82cb向地址0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f
+> 备注：地址0x695193772208fb21b8cae0096ddea871d74e82cb向地址0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f转账
 
 * 执行指令
 ```
@@ -172,4 +172,88 @@ cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdW
 
 
 #### 4. 自动兑换cookie的转账方式2
+* 即m_autoExType为2的转账
+```json
+{
+    "source":[
+    {
+	"from":"0x695193772208fb21b8cae0096ddea871d74e82cb",
+	"to":"0x00000000000000000000000000000000766f7465",
+	"value":"0x0",
+	"data":[
+	{
+	    "type":9,
+ 	    "m_autoExType":2,               => 类型为2，可知为交易发起地址指定被转账地址用BRC兑换cookie,且由被转账地址支付手续费用
+ 	    "m_autoExNum":"0x5f5e100",      => 转换为10进制，且8位精度可知指定被转账地址用1个BRC去兑换cookie
+ 	    "m_transferNum":"0x2540be400",  => 转换为10进制，且8位精度可知为转账100个BRC
+	    "m_from":"0x695193772208fb21b8cae0096ddea871d74e82cb",
+	    "m_to":"0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f"
+	}
+	],
+ 	    "chainId":"0x1",
+	    "nonce":"0x1",
+	    "gas":"0x13800",
+ 	    "gasPrice":"0x5"
+    }
+    ],
+    "keys":[
+	"8DxYCrGwN95oiQwebaspHBRCxprWG3ZV1pNYLh37uBuq"
+    ]
+}
+```
+> 备注：地址0x695193772208fb21b8cae0096ddea871d74e82cb向地址0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f转账
 
+* 执行指令
+```
+./cmdWallet -j ./transaction_auto.json -s 127.0.0.1:8111
+```
+* cmdWallet 执行文件获取
+```
+cd cpp-lsac/build : 进入目录
+cmake ..          : 执行指令
+make              : 执行指令   
+cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+```
+
+* 查询结果
+   * 使用brc_getBalance接口查询
+```
+{
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+        "Address": "0x695193772208fb21b8cae0096ddea871d74e82cb", => 交易发起地址
+        "BRC": "0x129a693f00",       => 转换为10进制，且8位精度可得，交易发起地址现有799个BRC，因为刚才转账100个BRC,所以交易后由之前的899个BRC变为现在的799个BRC
+        "FBRC": "0x0",
+        "FBalance": "0x0",
+        "balance": "0x5f1afb8",      => 转换为10进制，且8位精度可得，该交易发起地址现有0.9972524个cookie，数量不变
+        "ballot": "0x0",
+        "cookieinsummury": "0x0",
+        "nonce": "0x2",
+        "poll": "0x0",
+        "vote": null
+    }
+}
+```
+
+```
+{
+    "id": 9,
+    "jsonrpc": "2.0",
+    "result": {
+        "Address": "0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f",   => 被转账地址
+        "BRC": "0x4a221e700",      => 转换为10进制，且8位精度可得，被转账地址现有199个BRC，因为交易地址虽然再次转账100个BRC被
+                                      被转账地址，但是也指定其花费1个BRC去兑换cookie，所以被转账地址现有199个BRC
+        "FBRC": "0x0",
+        "FBalance": "0x0",
+        "balance": "0x5f1afb8",    => 转换为10进制，且8位精度可得，被转账地址现有0.9972524个cookie(支付交易手续费用后)
+        "ballot": "0x0",
+        "cookieinsummury": "0x0",
+        "nonce": "0x0",
+        "poll": "0x0",
+        "vote": null
+    }
+}
+```
+
+* 备注：以上交易数据均为测试数据，实际情况及手续费用请以实际为准
