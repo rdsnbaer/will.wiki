@@ -6,8 +6,23 @@
 <h6 id='mulu'> </h6>
 
 ### [目录]()
+#### [1. 自动兑换Cookie的转账交易说明](#mulu1)
+* [转账json文件](#mulu1)
+* [参数说明](#mulu2)
+#### [2. 转账前查询](#mulu3)
+#### [3. 自动兑换cookie的转账方式1](#mulu4)
+* [m_autoExType为1的转账](#mulu4)
+* [执行指令](#mulu5)
+* [查询结果](#mulu6)
+#### [4. 自动兑换cookie的转账方式2](#mulu7)
+* [m_autoExType为2的转账](#mulu7)
+* [执行指令](#mulu8)
+* [查询结果](#mulu9)
 
-#### 1. 自动兑换Cookie的转账交易说明
+
+<h6 id='mulu1'> </h6>
+
+#### 1. 自动兑换Cookie的转账交易说明 [返回目录](#mulu)
 
 * 转账json文件(transaction_auto.json)
 ```json
@@ -39,7 +54,9 @@
 }
 ```
 
-* 参数说明
+<h6 id='mulu2'> </h6>
+
+* 参数说明 [返回目录](#mulu)
 ```
 from     : 类型为string，交易发起地址
 to       : 类型为string，固定地址，不能更改
@@ -60,7 +77,9 @@ gasPrice : 类型为string，16进制，用于每一个支付 gas 的 gasPrice �
 keys     ：交易发起地址私钥
 ```
 
-#### 2. 转账前查询
+<h6 id='mulu3'> </h6>
+
+#### 2. 转账前查询   [返回目录](#mulu)
 * 查询指令
    * 查询地址0x695193772208fb21b8cae0096ddea871d74e82cb余额情况
 ```
@@ -87,7 +106,9 @@ keys     ：交易发起地址私钥
 }
 ```
 
-#### 3. 自动兑换cookie的转账方式1
+<h6 id='mulu4'> </h6>
+
+#### 3. 自动兑换cookie的转账方式1 [返回目录](#mulu)
 * 即m_autoExType为1的转账
 ```
 {
@@ -119,7 +140,9 @@ keys     ：交易发起地址私钥
 ```
 > 备注：地址0x695193772208fb21b8cae0096ddea871d74e82cb向地址0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f转账
 
-* 执行指令
+<h6 id='mulu5'> </h6>
+
+* 执行指令 [返回目录](#mulu)
 ```
 ./cmdWallet -j ./transaction_auto.json -s 127.0.0.1:8111
 ```
@@ -131,7 +154,9 @@ make              : 执行指令
 cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
 ```
 
-* 查询结果
+<h6 id='mulu6'> </h6>
+
+* 查询结果 [返回目录](#mulu)
    * 使用brc_getBalance接口查询
 ```
 {
@@ -170,10 +195,11 @@ cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdW
 }
 ```
 
+<h6 id='mulu7'> </h6>
 
-#### 4. 自动兑换cookie的转账方式2
+#### 4. 自动兑换cookie的转账方式2 [返回目录](#mulu)
 * 即m_autoExType为2的转账
-```json
+```
 {
     "source":[
     {
@@ -203,7 +229,9 @@ cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdW
 ```
 > 备注：地址0x695193772208fb21b8cae0096ddea871d74e82cb向地址0x74ad8b5c9ef47a8cc01cb1cf7da7510b54e8318f转账
 
-* 执行指令
+<h6 id='mulu8'> </h6>
+
+* 执行指令  [返回目录](#mulu)
 ```
 ./cmdWallet -j ./transaction_auto.json -s 127.0.0.1:8111
 ```
@@ -215,7 +243,9 @@ make              : 执行指令
 cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
 ```
 
-* 查询结果
+<h6 id='mulu9'> </h6>
+
+* 查询结果  [返回目录](#mulu)
    * 使用brc_getBalance接口查询
 ```
 {
