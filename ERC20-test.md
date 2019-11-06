@@ -46,7 +46,21 @@
    * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件[Bytecode](https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
 
 * 1.3 部署合约
-   * 部署合约TestToken.sol, json文件为[deContract.json]()   
+   * 部署合约TestToken.sol, json文件为[deContract.json](https://github.com/BaerChain/cpp-lsac/wiki/deContract) 
+   * deContract.json参数说明
+     ```
+     from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
+     to       : [40个字节] 部署合约时填0或者空，执行合约时为合约地址
+     value    : 数值,默认为0
+     data     : 数组结构
+           > type     : 数值为5表示部署合约，数值为6表示调用合约
+           > contract : 方法签名和编码参数的哈希值，即部署合约和执行合约时的input的内容
+     chainId  : 链ID，需和创世chainId一致
+     nonce    : 每次部署和执行合约后需要+1
+     gas      : 为交易执行提供的 gas 整数
+     gasPrice : 用于每一个支付 gas 的 gasPrice 整数
+     keys     : 交易签名的私钥，即部署合约时为部署合约者私钥，调用合约时为调用合约者私钥
+     ```  
    * 编译目录下执行 获取cmdWallet 执行文件
    ```
    cd cpp-lsac/build : 进入目录
@@ -60,11 +74,11 @@
    ```
    * 返回结果
    ```
-{
+   {
 	"id": 1,
 	"jsonrpc": "2.0",
 	"result": "0x4b1ea38a5ec21fde14cbf61fd92a7febf50589a8acdf6b455ecae75166962d66"
-}
+   }
    ```
    * 根据返回hash,查询合约地址
    ```
@@ -80,7 +94,7 @@
         "blockNumber": 5211561,
         "contractAddress": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10",
         "cumulativeGasUsed": "0x190eba",
-        "from": "0xe79fead329b69540142fabd881099c04424cc49f",
+        "from": "0x84db59804e311bdb6806cce6f82c4038b60456a1",
         "gasUsed": "0x190eba",
         "logs": [],
         "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -91,10 +105,24 @@
     }
 }
 ```
-   * "contractAddress": "0x57cc425c2918b2403da98c318fa0d303e337938c"，可得到合约地址。
+   * "contractAddress": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10"，可得到合约地址。
 
 #### 2. 执行合约
-* 执行合约的json文件为[exContract.json]()
+* 执行合约的json文件为[exContract.json](https://github.com/BaerChain/cpp-lsac/wiki/exContract)
+   * 将上述得到的合约地址放入exContract.json文件的to字段
+   * exContract.json参数说明
+     ```
+     from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
+     to       : [40个字节] 部署合约时填0或者空，执行合约时为合约地址
+     value    : 数值,默认为0
+     data     : 数组结构
+           > type     : 数值为5表示部署合约，数值为6表示调用合约
+           > contract : 方法签名和编码参数的哈希值，即部署合约和执行合约时的input的内容
+     chainId  : 链ID，需和创世chainId一致
+     nonce    : 每次部署和执行合约后需要+1
+     gas      : 为交易执行提供的 gas 整数
+     gasPrice : 用于每一个支付 gas 的 gasPrice 整数 
+     ```
 * 编译目录下执行 获取cmdWallet 执行文件
 ```
 cd cpp-lsac/build : 进入目录
@@ -102,7 +130,8 @@ cmake ..          : 执行指令
 make              : 执行指令   
 cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
 ```
-* 执行指令，部署合约
+* 执行合约
+   * 本次测试transfer转账函数
 ```
 ./cmdWallet -j exContract.json -s 127.0.0.1:8081
 ```
@@ -129,7 +158,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
         "blockNumber": 5211838,
         "contractAddress": "0xf74444fd4868b6334ec5341cdc4ed8a1a247e6e3",
         "cumulativeGasUsed": "0xc8af",
-        "from": "0xe79fead329b69540142fabd881099c04424cc49f",
+        "from": "0x84db59804e311bdb6806cce6f82c4038b60456a1",
         "gasUsed": "0xc8af",
         "logs": [
             {
@@ -157,4 +186,4 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
     }
 }
 ```
-
+> 由返回结果可以看到执行转账transfer成功的logs
