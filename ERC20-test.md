@@ -6,21 +6,13 @@
 <h6 id='mulu'> </h6>
 
 ### [目录]()
-#### [1 部署合约](#mulu1)
-* [1.1 部署合约Json文件](#mulu1)
-* [1.2 参数说明](#mulu2)
-#### [2 执行合约](#mulu3)
-* [1.1 执行合约json文件](#mulu3)
-* [1.2 参数说明](#mulu4)
-#### [3 部署合约和执行合约方法](#mulu5)
-* [3.1 部署合约方法](#mulu5)
-   * [3.1.1 执行钱包](#mulu6)
-   * [3.1.2 查询部署合约结果](#mulu7)
-* [3.2 执行合约方法](#mulu8)
-   * [3.2.1 查询函数执行结果](#mulu9)
-   * [3.2.2 查询普通函数执行结果](#mulu10)
-#### [4 附，ABI 编码规则](#mulu11)
+#### [1 ERC20代币合约部署](#mulu1)
+* [1.1 ERC20代币合约准备](#mulu1)
+* [1.2 获取合约二进制文件和ABI接口](#mulu2)
+* [1.3 部署合约](#mulu3)
 
+#### [2. 执行合约](#mulu4)
+#### [3. brc_call方法介绍](#mulu5)
 
 <h6 id='mulu1'> </h6>
 
@@ -32,6 +24,8 @@
 > 2). ERC20合约请参考[ERC20.sol](https://github.com/BaerChain/cpp-lsac/wiki/ERC20)
 
 > 3). 测试发行代币合约请参考[TestToken.sol](https://github.com/BaerChain/cpp-lsac/wiki/TestToken)
+
+<h6 id='mulu2'> </h6>
 
 * 1.2 获取合约二进制文件和ABI接口
    * 由于在线编辑器的可视性和可调试性，在这里介绍其方法
@@ -45,8 +39,11 @@
    ```
    * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件[Bytecode](https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
 
+<h6 id='mulu3'> </h6>
+
 * 1.3 部署合约
    * 部署合约TestToken.sol, json文件为[deContract.json](https://github.com/BaerChain/cpp-lsac/wiki/deContract) 
+   * 将上述得到的合约二进制文件"contract":""字段，如deContract.json文件所示
    * deContract.json参数说明
      ```
      from     : [40个字节] 部署合约时为合约部署者地址，执行合约时为调用合约者的地址
@@ -106,6 +103,9 @@
 }
 ```
    * "contractAddress": "0x709fb7a8e70b09bff61f7b0688f33de718ef6a10"，可得到合约地址。
+
+
+<h6 id='mulu4'> </h6>
 
 #### 2. 执行合约
 * 执行合约的json文件为[exContract.json](https://github.com/BaerChain/cpp-lsac/wiki/exContract)
@@ -187,6 +187,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
 }
 ```
 > 由返回结果可以看到执行转账transfer成功的logs
+
+
+<h6 id='mulu5'> </h6>
 
 #### 3. brc_call方法介绍
 * brc_call主要用于查询合约不上链功能的函数，如查询余额等
