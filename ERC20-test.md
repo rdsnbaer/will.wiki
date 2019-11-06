@@ -131,7 +131,7 @@ make              : 执行指令
 cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
 ```
 * 执行合约
-   * 本次测试transfer转账函数
+   * 本次测试transfer转账函数（转账最小单位1000给地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec）
 ```
 ./cmdWallet -j exContract.json -s 127.0.0.1:8081
 ```
@@ -187,3 +187,29 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
 }
 ```
 > 由返回结果可以看到执行转账transfer成功的logs
+
+#### 3. brc_call方法介绍
+* brc_call主要用于查询合约不上链功能的函数，如查询余额等
+* 请求
+```
+{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0x84db59804e311bdb6806cce6f82c4038b60456a1","to":"0x709fb7a8e70b09bff61f7b0688f33de718ef6a10","data":"0x70a08231000000000000000000000000e523e7c59a0725afd08bc9751c89eed6f8e16dec"}
+```
+* 指令
+```
+curl -X POST --data '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0x84db59804e311bdb6806cce6f82c4038b60456a1","to":"0x709fb7a8e70b09bff61f7b0688f33de718ef6a10","data":"0x70a08231000000000000000000000000e523e7c59a0725afd08bc9751c89eed6f8e16dec"}, "latest"],"id":1}' http://127.0.0.1:8081
+```
+* 参数说明
+```
+from : 执行合约功能的发起地址
+to   : 合约地址
+data : 函数及其参数的序列化数据，本例为查询地址0xe523e7c59a0725afd08bc9751c89eed6f8e16dec余额的序列化数据
+```
+* 返回结果
+```
+{
+   "id": 1,
+   "jsonrpc": "2.0",
+   "result": "0x00000000000000000000000000000000000000000000000000000000000003e8"
+}
+```
+
