@@ -33,3 +33,15 @@
 
 > 3). 测试发行代币合约请参考[TestToken.sol](https://github.com/BaerChain/cpp-lsac/wiki/TestToken)
 
+* 1.2 获取合约二进制文件和ABI接口
+   * 由于在线编辑器的可视性和可调试性，在这里介绍其方法
+   * 可在在线编辑器[remix](http://remix.ethereum.org)，编译得到ABI接口和合约的二进制代码
+   * 注意：在编译TestToken的时候，需要在部署合约的时候传入，你的代币名称、符号、精度、以及发行代币的数量,具体请查看上述合约ERC20.sol及TestToken.sol的功能及描述，本测试币输入为：
+   ```
+   _name : TestERC20Token
+   _symbol : TET
+   _decimals : 8
+   _titalSupply : 20000
+   ```
+   * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件(Bytecode)(https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
+
