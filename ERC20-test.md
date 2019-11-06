@@ -45,3 +45,17 @@
    ```
    * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件[Bytecode](https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
 
+* 1.3 部署合约
+   * 部署合约TestToken.sol, json文件为[deContract.json]()   
+   * 编译目录下执行 获取cmdWallet 执行文件
+   ```
+   cd cpp-lsac/build : 进入目录
+   cmake ..          : 执行指令
+   make              : 执行指令   
+   cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
+   ```
+   * 执行指令，部署合约
+   ```
+   ./cmdWallet -j deContract.json -s 127.0.0.1:8081
+   ```
+
