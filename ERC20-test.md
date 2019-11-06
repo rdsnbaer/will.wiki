@@ -1,9 +1,9 @@
+<h6 id='mulu'> </h6>
+
 ## 合约部署与执行
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6)
-
-<h6 id='mulu'> </h6>
 
 ### [目录]()
 #### [1 ERC20代币合约部署](#mulu1)
@@ -27,7 +27,7 @@
 
 <h6 id='mulu2'> </h6>
 
-* 1.2 获取合约二进制文件和ABI接口
+* 1.2 获取合约二进制文件和ABI接口   [返回目录](#mulu)
    * 由于在线编辑器的可视性和可调试性，在这里介绍其方法
    * 可在在线编辑器[remix](http://remix.ethereum.org)，编译得到ABI接口和合约的二进制代码
    * 注意：在编译TestToken的时候，需要在部署合约的时候传入，你的代币名称、符号、精度、以及发行代币的数量,具体请查看上述合约ERC20.sol及TestToken.sol的功能及描述，本测试币输入为：
@@ -41,7 +41,7 @@
 
 <h6 id='mulu3'> </h6>
 
-* 1.3 部署合约
+* 1.3 部署合约   [返回目录](#mulu)
    * 部署合约TestToken.sol, json文件为[deContract.json](https://github.com/BaerChain/cpp-lsac/wiki/deContract) 
    * 将上述得到的合约二进制文件"contract":""字段，如deContract.json文件所示
    * deContract.json参数说明
@@ -65,7 +65,7 @@
    make              : 执行指令   
    cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdWallet执行文件
    ```
-   * 执行指令，部署合约
+   * 执行指令，部署合约   [返回目录](#mulu)
    ```
    ./cmdWallet -j deContract.json -s 127.0.0.1:8081
    ```
@@ -81,7 +81,7 @@
    ```
    curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0x4b1ea38a5ec21fde14cbf61fd92a7febf50589a8acdf6b455ecae75166962d66"],"id":1}' http://127.0.0.1:8081
    ```
-   * 返回结果
+   * 返回结果   [返回目录](#mulu)
 ```
  {
     "id": 1,
@@ -107,7 +107,7 @@
 
 <h6 id='mulu4'> </h6>
 
-#### 2. 执行合约
+#### 2. 执行合约   [返回目录](#mulu)
 * 执行合约的json文件为[exContract.json](https://github.com/BaerChain/cpp-lsac/wiki/exContract)
    * 将上述得到的合约地址放入exContract.json文件的to字段
    * exContract.json参数说明
@@ -143,7 +143,7 @@ cd cpp-lsac/build/wallet/cmdWallet : 此目录下可找到刚才编译好的cmdW
    "result": "0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c"
 }
 ```
-* 根据返回hash,查询合约地址
+* 根据返回hash,查询合约地址   [返回目录](#mulu)
 ```
 curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xdf4307f0fc67ba8f04c6c0153a4610c2c636e1f472359e8931a6994043a4306c"],"id":1}' http://127.0.0.1:8081
 ```
@@ -191,7 +191,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","para
 
 <h6 id='mulu5'> </h6>
 
-#### 3. brc_call方法介绍
+#### 3. brc_call方法介绍   [返回目录](#mulu)
 * brc_call主要用于查询合约不上链功能的函数，如查询余额等
 * 请求
 ```
