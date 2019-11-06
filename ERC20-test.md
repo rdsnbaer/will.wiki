@@ -71,7 +71,7 @@
    curl -X POST --data '{"jsonrpc":"2.0","method":"brc_getTransactionReceipt","params":["0xb3c42fd5f4f01b74761138b97d7f15ce1c02324c78a240e87ded377f039aa271"],"id":1}' http://127.0.0.1:8081
    ```
    * 返回结果
-   ```
+```
    {
     "id": 1,
     "jsonrpc": "2.0",
@@ -90,8 +90,8 @@
         "transactionIndex": 0
     }
 }
-   ```
-   > "contractAddress": "0x57cc425c2918b2403da98c318fa0d303e337938c"，可得到合约地址。
+```
+   * "contractAddress": "0x57cc425c2918b2403da98c318fa0d303e337938c"，可得到合约地址。
 
 #### 2. 执行合约
 * 执行合约的json文件为[exContract.json]()
