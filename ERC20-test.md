@@ -1,6 +1,6 @@
 <h6 id='mulu'> </h6>
 
-## 合约部署与执行
+## ERC20代币合约部署与执行
 
 ##### [返回主页目录](https://github.com/BaerChain/cpp-lsac/wiki)
 ##### [返回上级目录](https://github.com/BaerChain/cpp-lsac/wiki/BaerChain-%E5%90%88%E7%BA%A6)
