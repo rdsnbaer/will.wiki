@@ -43,5 +43,5 @@
    _decimals : 8
    _titalSupply : 20000
    ```
-   * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件(Bytecode)(https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
+   * 编译部署得到的[ABI](https://github.com/BaerChain/cpp-lsac/wiki/ABI),二进制文件[Bytecode](https://github.com/BaerChain/cpp-lsac/wiki/Bytecode)
 
