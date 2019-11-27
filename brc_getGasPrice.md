@@ -1,5 +1,5 @@
 
-### brc_getGasPrice : 查询当前节点最低gas price的值,如果在该节点的交易低于这个值,交易将会失败
+### brc_getGasPrice : 查询当前节点最低的gas price值,如果在该节点的交易单价低于这个值,交易将会失败
 
 * 请求
 ```
