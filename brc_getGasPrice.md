@@ -21,11 +21,13 @@ params : 参数列表，默认为空
 {
     "id": 17,
     "jsonrpc": "2.0",
-    "result": "0xc"
+    "result": {
+        "minGasPrice": "0x5"
+    }
 }
 ```
 
 * 参数说明
 ```
-result : 最小单位的当前gas价格
+minGasPrice : 当前节点需求的gas最低价格
 ```
