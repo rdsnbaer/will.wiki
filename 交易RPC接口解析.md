@@ -19,8 +19,8 @@
 [brc_getTransactionReceipt](#rpc13)|[brc_getTransactionDetialByBlockHashAndIndex](#rpc24)|[brc_getTransactionByBlockHashAndIndex](#rpc29)
 [brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
-| |[brc_call](#rpc36)| |
-
+| |[brc_call](#rpc36)|
+||[brc_estimateGasUsed](#rpc37)|
 
 
 <h6 id='rpc1'> </h6>
@@ -156,7 +156,7 @@ obtain_vote : 该地址总得票数
 
 <h6 id='rpc4'> </h6>
 
-### brc_getVoted : 查询指定账号被投票的票数		[返回目录](#mulu)
+### brc_getVoted : 查询指定账号的投票情况		[返回目录](#mulu)
 * 请求
 ```
 {"jsonrpc":"2.0","id":22,"method":"brc_getVoted","params":["0xffe917db507e44e0a050227708f6af7ecf21790c","latest"]}
@@ -2203,9 +2203,63 @@ result : 返回指定块的叔伯数量
 ```
 
 
-<h6 id='rpc34'> </h6>
 
-### brc_estimateGasUsed : 预估交易需要支付的gas数量	[返回目录](#mulu)
+
+<h6 id='rpc36'> </h6>
+
+### brc_call : 合约相关数据查询		[返回目录](#mulu)
+
+* 请求
+```
+{
+    "jsonrpc": "2.0",
+    "method": "brc_call",
+    "params": [
+        {
+            "from": "e79fead329b69540142fabd881099c04424cc49f",
+            "to": "0x6bb313a31fb23dd97d73d02217af51a515db2f41",
+            "data": "0x18160ddd",
+            "chainid":"0x1"
+        },
+        "latest"
+    ],
+    "id": 1
+}
+```
+* 指令示例
+```
+curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x18160ddd", "chainid":"0x1"}, "latest"],"id":1}' http://127.0.0.1:8111
+```
+
+* 参数说明
+```
+method : 方法名
+params : 参数列表,32字节，块哈希
+         > from    : 调用合约者地址
+         > to      : 合约地址
+         > data    : 要查询合约相应功能函数的签名
+         > chainid : 链的chainId, 如: 测试网值为:0x1, 主网为:0xb
+```
+* 返回结果
+```
+{
+	"id": 1,
+	"jsonrpc": "2.0",
+	"result": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000974657374546f6b656e0000000000000000000000000000000000000000000000"
+}
+```
+
+* 参数说明
+```
+result : 合约查询返回结果
+```
+
+
+<h6 id='rpc33'> </h6>
+
+
+
+### brc_estimateGasUsed : 预估交易需要支付的gas数量
 * 说明： 本接口预估交易需要支付的gas数量，然后你可用此数量乘以你给的gasPrice，就可以得到你需要支付的手续费用
 * 请求
 ```
@@ -2222,10 +2276,10 @@ method : 方法名
 params : 参数列表，[]中的数据为json格式
          > from  : 交易发起地址，或者为部署合约或者执行合约的地址
          > to    : (1) 一般交易为系统地址，固定为0x00000000000000000000000000000000766f7465；
-		   (2) 如果是部署合约，to为空或者0x0000000000000000000000000000000000000000；
-		   (3) 如果是执行合约，to为合约的地址。
+		   		(2) 如果是部署合约，to为空或者0x0000000000000000000000000000000000000000；
+		  		 (3) 如果是执行合约，to为合约的地址。
          > value : (1) 一般默认为0x0;
-		   (2) 如果是data为空的转账、部署合约时有转账给合约、执行合约时有转账给合约，value为转账BRC的数量。
+		  		 (2) 如果是data为空的转账、部署合约时有转账给合约、执行合约时有转账给合约，value为转账BRC的数量。
          > data  : 交易data的序列化数据
 ```
 * 返回结果
@@ -2247,7 +2301,7 @@ estimateGasUsed : gas的预估支付数量
 * 补充说明
    * 如果是data为空的转账,如下指令
    ```
-   curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}],"id":17}' http://127.0.0.1:8111
+ curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}' http://127.0.0.1:8111 
    ```
    * 返回结果
    ```	
@@ -2259,41 +2313,6 @@ estimateGasUsed : gas的预估支付数量
         }
    }
    ```
-
-<h6 id='rpc36'> </h6>
-
-### brc_call : 合约相关数据查询		[返回目录](#mulu)
-
-* 请求
-```
-{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x06fdde03"}, "latest"],"id":1}
-```
-* 指令示例
-```
-curl -d '{"jsonrpc":"2.0","method":"brc_call","params":[{"from":"0xe79fead329b69540142fabd881099c04424cc49f","to":"0x6bb313a31fb23dd97d73d02217af51a515db2f41","data":"0x06fdde03"}, "latest"],"id":1}' http://127.0.0.1:8111
-```
-
-* 参数说明
-```
-method : 方法名
-params : 参数列表,32字节，块哈希
-         > from : 调用合约者地址
-         > to   : 合约地址
-         > data : 要查询合约相应功能函数的签名
-```
-* 返回结果
-```
-{
-	"id": 1,
-	"jsonrpc": "2.0",
-	"result": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000974657374546f6b656e0000000000000000000000000000000000000000000000"
-}
-```
-
-* 参数说明
-```
-result : 合约查询返回结果
-```
 
 
 
