@@ -20,7 +20,7 @@
 [brc_getTransactionByHash](#rpc31)|[brc_getTransactionDetialByBlockNumberAndIndex](#rpc25)|[brc_getTransactionByBlockNumberAndIndex](#rpc30)
 [brc_getTransactionCount](#rpc32)|[brc_getTransactionDetialByHash](#rpc26)|[brc_getUncleCountByBlockHash](#rpc33)
 | |[brc_call](#rpc36)|
-||[brc_estimateGasUsed](#rpc37)|
+| |[brc_estimateGasUsed](#rpc37)|
 
 
 <h6 id='rpc1'> </h6>
@@ -2255,11 +2255,11 @@ result : 合约查询返回结果
 ```
 
 
-<h6 id='rpc33'> </h6>
+<h6 id='rpc37'> </h6>
 
 
 
-### brc_estimateGasUsed : 预估交易需要支付的gas数量
+### brc_estimateGasUsed : 预估交易需要支付的gas数量  [返回目录](#mulu)
 * 说明： 本接口预估交易需要支付的gas数量，然后你可用此数量乘以你给的gasPrice，就可以得到你需要支付的手续费用
 * 请求
 ```
@@ -2282,6 +2282,7 @@ params : 参数列表，[]中的数据为json格式
 		  		 (2) 如果是data为空的转账、部署合约时有转账给合约、执行合约时有转账给合约，value为转账BRC的数量。
          > data  : 交易data的序列化数据
 ```
+
 * 返回结果
 ```
 {
@@ -2298,21 +2299,23 @@ params : 参数列表，[]中的数据为json格式
 estimateGasUsed : gas的预估支付数量
 ```
 
+
 * 补充说明
-   * 如果是data为空的转账,如下指令
-   ```
+> 如果是data为空的转账,如下指令
+```
  curl -d '{"jsonrpc":"2.0","method":"brc_estimateGasUsed","params":[{"from":"0x695193772208fb21b8cae0096ddea871d74e82cb","to":"0xe79fead329b69540142fabd881099c04424cc49f","value":"0x5f5e100","data":""}],"id":17}' http://127.0.0.1:8111 
-   ```
-   * 返回结果
-   ```	
-   {
-	"id": 17,
-	"jsonrpc": "2.0",
-	"result": {
-	    "estimateGasUsed": "0x5208"
-        }
-   }
-   ```
+```
+
+* 返回结果
+```	
+{
+    "id": 17,
+    "jsonrpc": "2.0",
+    "result": {
+        "estimateGasUsed": "0x5208"
+    }
+}
+```
 
 
 
